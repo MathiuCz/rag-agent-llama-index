@@ -11,4 +11,29 @@ wheels/
 
 # Secrets and Local databases
 .env
+.env.*
+!.env.example
 qdrant_storage/
+
+# IDE / Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS files (Windows/macOS)
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+desktop.ini
+.DS_Store
+
+# Testing and Coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Logs
+*.log
