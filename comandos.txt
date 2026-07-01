@@ -1,0 +1,14 @@
+# 1. Instalar dependencias necesarias
+uv pip install fastapi uvicorn pydantic python-dotenv qdrant-client google-genai inngest llama-index-core llama-index-readers-file
+
+# 2. Levantar la base de datos Qdrant (usando Docker)
+docker run -p 6333:6333 -p 6334:6334 qdrant/qdrant
+
+# 3. Levantar tu API de FastAPI (En una terminal)
+uv run uvicorn app.main:app --reload
+
+# 4. Levantar el servidor de Inngest (En otra terminal separada)
+npx inngest-cli@latest dev -u http://127.0.0.1:8000/api/inngest --no-discovery
+
+# 5. Ejecutar la interfaz de usuario con Streamlit (En una tercera terminal separada)
+uv run streamlit run frontend/app.py
